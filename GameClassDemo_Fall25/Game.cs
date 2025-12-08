@@ -14,6 +14,7 @@ namespace GameClassDemo_Fall25
             Platform = "Xbox";
             GameColor = "Green";
         }
+
         // constructor with two parameters
         internal Game(string platform, string gameColor)
         {
@@ -25,5 +26,9 @@ namespace GameClassDemo_Fall25
         internal string Platform {get;set;}
         internal string GameColor {get;set;}
 
+        public override string ToString()
+        {
+            return "This platform is " + Platform + " and the color is " + GameColor;
+        }
     }
 }

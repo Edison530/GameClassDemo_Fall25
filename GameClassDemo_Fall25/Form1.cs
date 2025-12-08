@@ -22,6 +22,7 @@ namespace GameClassDemo_Fall25
 
         private void btnAddPlatform_Click(object sender, EventArgs e)
         {
+            // create default game - uses default constructor
             Game g1 = new Game();
             // lstOut.Items.Add(g1);
             // lstOut.Items.Add(g1.Platform + " " + g1.GameColor);
@@ -34,7 +35,7 @@ namespace GameClassDemo_Fall25
         {
             if (rdoXbox.Checked)
             {
-                platform = rdoXbox.Text;
+                platform = rdoXbox.Text.Replace("&", "");
             }
         }
 
@@ -42,7 +43,7 @@ namespace GameClassDemo_Fall25
         {
             if (rdoPC.Checked)
             {
-                platform = rdoPC.Text;
+                platform = rdoPC.Text.Replace("&", "");
             }
         }
 
@@ -50,7 +51,26 @@ namespace GameClassDemo_Fall25
         {
             if (rdoPlayStation.Checked)
             {
-                platform = rdoPlayStation.Text;
+                platform = rdoPlayStation.Text.Replace("&", "");
+            }
+        }
+
+        private void btnStartOver_Click(object sender, EventArgs e)
+        {
+            rdoXbox.Checked = true;
+            lstOut.Items.Clear();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult buttonSelected = MessageBox.Show(
+                "Are you sure you want to leave the application?",
+                "Close Application....",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (buttonSelected == DialogResult.Yes)
+            { 
+                this.Close();
             }
         }
     }
